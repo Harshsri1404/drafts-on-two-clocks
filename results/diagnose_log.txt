@@ -1,0 +1,71 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:43,  1.19it/s]Loading weights:  23%|██▎       | 77/338 [00:00<00:02, 110.85it/s]Loading weights:  36%|███▌      | 121/338 [00:01<00:01, 132.50it/s]Loading weights:  45%|████▌     | 153/338 [00:01<00:01, 129.25it/s]Loading weights:  52%|█████▏    | 177/338 [00:01<00:01, 132.82it/s]Loading weights:  59%|█████▊    | 198/338 [00:01<00:01, 133.32it/s]Loading weights:  64%|██████▍   | 217/338 [00:01<00:00, 143.25it/s]Loading weights:  70%|██████▉   | 236/338 [00:02<00:00, 130.48it/s]Loading weights:  75%|███████▍  | 252/338 [00:02<00:00, 129.89it/s]Loading weights:  79%|███████▉  | 267/338 [00:02<00:00, 118.07it/s]Loading weights:  83%|████████▎ | 281/338 [00:02<00:00, 98.77it/s] Loading weights:  87%|████████▋ | 293/338 [00:02<00:00, 96.06it/s]Loading weights:  90%|█████████ | 305/338 [00:02<00:00, 83.71it/s]Loading weights:  97%|█████████▋| 327/338 [00:03<00:00, 106.90it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 109.47it/s]
+
+======== S1 oracle sensitivity + margins (public requests) ========
+logits_to_keep=1 vs full-logits oracle: mismatching requests: none of 24
+margin stats (top1-top2 fp16 logits): {'tokens': 608, 'frac_margin<=0.0': 0.00658, 'frac_margin<=0.0079': 0.00658, 'frac_margin<=0.02': 0.00822, 'frac_margin<=0.05': 0.02632, 'frac_margin<=0.1': 0.04276, 'frac_margin<=0.25': 0.0773}
+
+======== S2 bitwise fidelity of our forward vs HF reference ========
+per_row causal1   gqa batch | prefill bitexact  decode bitexact max|dlogit|
+  False   False False     1 |              0/6             0/36      0.0488
+  False   False False     4 |              0/6             0/36      0.0547
+  False   False  True     1 |              0/6             0/36      0.0488
+  False   False  True     4 |              0/6             0/36      0.0547
+  False    True False     1 |              0/6             0/36      0.0488
+  False    True False     4 |              0/6             0/36      0.0547
+  False    True  True     1 |              5/6             0/36      0.0547
+  False    True  True     4 |              5/6             0/36      0.0391
+   True   False False     1 |              0/6             0/36      0.0488
+   True   False False     4 |              0/6             0/36      0.0547
+   True   False  True     1 |              0/6             0/36      0.0547
+   True   False  True     4 |              0/6             0/36      0.0469
+   True    True False     1 |              0/6             0/36      0.0488
+   True    True False     4 |              0/6             0/36      0.0547
+   True    True  True     1 |              5/6            30/36      0.0234
+   True    True  True     4 |              5/6             0/36      0.0312
+
+======== S3 end-to-end exactness vs oracle (tokens) ========
+public-burst       n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+public-pressure    n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+nat-burst-0        n= 3 | R0base:3/3 R1b128:3/3 R2b128:3/3 R2b128F:3/3 R2b256F:3/3 R3AF:3/3
+nat-pressure-0     n= 7 | R0base:7/7 R1b128:7/7 R2b128:7/7 R2b128F:7/7 R2b256F:7/7 R3AF:7/7
+nat-burst-1        n=10 | R0base:10/10 R1b128:10/10 R2b128:10/10 R2b128F:10/10 R2b256F:10/10 R3AF:10/10
+nat-pressure-1     n=14 | R0base:14/14 R1b128:14/14 R2b128:14/14 R2b128F:14/14 R2b256F:14/14 R3AF:14/14
+nat-burst-2        n= 3 | R0base:3/3 R1b128:3/3 R2b128:3/3 R2b128F:3/3 R2b256F:3/3 R3AF:3/3
+nat-pressure-2     n= 7 | R0base:7/7 R1b128:7/7 R2b128:7/7 R2b128F:7/7 R2b256F:7/7 R3AF:7/7
+nat-burst-3        n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+nat-pressure-3     n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+nat-burst-4        n= 1 | R0base:1/1 R1b128:1/1 R2b128:1/1 R2b128F:1/1 R2b256F:1/1 R3AF:1/1
+nat-pressure-4     n= 5 | R0base:5/5 R1b128:5/5 R2b128:5/5 R2b128F:5/5 R2b256F:5/5 R3AF:5/5
+nat-burst-5        n=10 | R0base:10/10 R1b128:10/10 R2b128:10/10 R2b128F:10/10 R2b256F:10/10 R3AF:10/10
+nat-pressure-5     n=14 | R0base:14/14 R1b128:13/14 R2b128:13/14 R2b128F:13/14 R2b256F:13/14 R3AF:13/14
+nat-burst-6        n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+nat-pressure-6     n=12 | R0base:12/12 R1b128:12/12 R2b128:12/12 R2b128F:12/12 R2b256F:12/12 R3AF:12/12
+nat-burst-7        n= 4 | R0base:4/4 R1b128:4/4 R2b128:4/4 R2b128F:4/4 R2b256F:4/4 R3AF:4/4
+nat-pressure-7     n= 8 | R0base:8/8 R1b128:8/8 R2b128:8/8 R2b128F:8/8 R2b256F:8/8 R3AF:8/8
+
+SUMMARY  config -> exact requests / total  (inexact traces)
+  R0-baseline              158/158  (0 inexact traces of 18)
+  R1-b128                  157/158  (1 inexact traces of 18)
+  R2-b128                  157/158  (1 inexact traces of 18)
+  R2-b128-faithful         157/158  (1 inexact traces of 18)
+  R2-b256-faithful         157/158  (1 inexact traces of 18)
+  R3-adaptive-faithful     157/158  (1 inexact traces of 18)
+margin stats over all traces: {'tokens': 3733, 'frac_margin<=0.0': 0.00295, 'frac_margin<=0.0079': 0.00295, 'frac_margin<=0.02': 0.00991, 'frac_margin<=0.05': 0.02036, 'frac_margin<=0.1': 0.03777, 'frac_margin<=0.25': 0.0876}
+
+======== S4 timings (ms) ========
+  weights_GB                       3.09
+  bandwidth_floor_ms@320GBps       9.65
+  hf_batch1_decode_ms              54.04
+  hf_prefill_128_ms                66.37
+  hf_prefill_256_ms                50.09
+  hf_prefill_512_ms                101.7
+  ours_decode_n1_ms                37.98
+  ours_decode_n2_ms                47.01
+  ours_decode_n4_ms                65.68
+  ours_decode_n7_ms                95.58
+  ours_fused_dec4+pre128_ms        80.13
+  ours_fused_dec4+pre256_ms        80.19
+  ours_fused_dec4+pre64_ms         80.08
+
+wrote results/diagnose_t4.json
