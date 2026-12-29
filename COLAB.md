@@ -1,8 +1,8 @@
 # Colab runbook (T4)
 Runtime -> Change runtime type -> T4 GPU, then:
 ```
-# replace the URL with this repository's address (green "Code" button on GitHub)
-!git clone https://github.com/USERNAME/REPOSITORY repo
+
+!git clone https://github.com/Harshsri1404/drafts-on-two-clocks repo
 %cd repo
 !python reproduce.py
 ```
