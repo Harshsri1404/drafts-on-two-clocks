@@ -1,7 +1,7 @@
 # Colab runbook (T4)
 Runtime -> Change runtime type -> T4 GPU, then:
 ```
-!git clone <repository URL> repo
+!git clone <repository URL> drafts-on-two-clocks repo
 %cd repo
 !python reproduce.py
 ```
